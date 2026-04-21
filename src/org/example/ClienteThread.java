@@ -20,17 +20,10 @@ public class ClienteThread extends Thread {
         try {
             while (true) {
                 int lojaSorteada = rand.nextInt(3);
-                // O cliente entra em espera aqui se a loja estiver vazia
                 Veiculo v = lojas[lojaSorteada].venderParaCliente();
-
-                if (v != null) {
-                    garagem.add(v);
-                    System.out.println("Cliente " + id + " comprou carro " + v.id + " e guardou na garagem.");
-                }
+                garagem.add(v);
                 Thread.sleep(rand.nextInt(3000) + 2000);
             }
-        } catch (InterruptedException e) {
-            System.out.println("Cliente " + id + " encerrado.");
-        }
+        } catch (InterruptedException e) { e.printStackTrace(); }
     }
 }
